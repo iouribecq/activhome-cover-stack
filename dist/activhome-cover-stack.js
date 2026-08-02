@@ -1,4 +1,9 @@
-// Activhome Cover Stack - v0.2.7 (no-build, dependency-free)
+// Activhome Cover Stack - v0.2.9 (no-build, dependency-free)
+// CHANGELOG v0.2.9:
+// - ADD: new `screen` cover variant.
+// - ADD: support for PHU icons with the `screen` variant.
+// - ADD: "Écran" option in the visual editor.
+//
 // Type: custom:activhome-cover-stack
 //
 // Goal:
@@ -7,7 +12,7 @@
 // - No divider line between rows, no unexpected spacing
 //
 // Each row (50px):
-// - left: dynamic SVG icon (/local/icons/stores/store_XX.svg?v=1) based on current_position
+// - left: dynamic icon depending on cover type and state
 // - middle: name (navigate if tap_action navigate OR navigation_path provided, else more-info)
 // - right: open / stop / close
 //
@@ -18,7 +23,7 @@
 //     - navigation_path (optional): /dashboard/0   (legacy/simple)
 //     - tap_action (optional): HA native ui_action (we only use action=navigate + navigation_path)
 //     - font_size (optional): "16px".."24px" (empty => container default)
-//     - cover_variant (optional): store|store_banne (default: store)
+//     - cover_variant (optional): store | store_banne | screen (default: store)
 //
 //   style (optional): transparent|activhome|glass|dark_glass|solid|neon_pulse|neon_glow|primary_breathe|primary_tint...
 //   theme (optional): HA theme name (applies theme vars to this card container only)
@@ -1343,6 +1348,7 @@
                   options: [
                     { label: "Store (classique)", value: "store" },
                     { label: "Store banne", value: "store_banne" },
+                    { label: "Écran", value: "screen" },
                   ],
                   mode: "dropdown",
                 },
