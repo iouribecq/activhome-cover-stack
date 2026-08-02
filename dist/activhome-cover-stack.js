@@ -1,8 +1,7 @@
-// Activhome Cover Stack - v0.2.9 (no-build, dependency-free)
-// CHANGELOG v0.2.9:
-// - ADD: new `screen` cover variant.
-// - ADD: support for PHU icons with the `screen` variant.
-// - ADD: "Écran" option in the visual editor.
+// Activhome Cover Stack - v0.2.10 (no-build, dependency-free)
+// CHANGELOG v0.2.10:
+// - CHANGE: the `screen` cover variant now uses the single `mdi:projector-screen` icon.
+// - REMOVE: PHU icons are no longer used for the `screen` variant.
 //
 // Type: custom:activhome-cover-stack
 //
@@ -12,7 +11,7 @@
 // - No divider line between rows, no unexpected spacing
 //
 // Each row (50px):
-// - left: dynamic icon depending on cover type and state
+// - left: icon depending on cover type
 // - middle: name (navigate if tap_action navigate OR navigation_path provided, else more-info)
 // - right: open / stop / close
 //
@@ -736,10 +735,7 @@
           if (coverVariant === "store_banne") {
           iconSrc = `/local/community/activhome-icons/icons/storebanne-unique.svg?v=1`;
           } else {
-            iconSrc =
-              String(stateObj?.state ?? "").toLowerCase() === "open"
-                ? "phu:ikea-blind-closed"
-                : "phu:ikea-blind-open";
+            iconSrc = "mdi:projector-screen";
           }
           const etat = getBanneEtat(stateObj);
           if (etat) displayName = `${baseName} ${etat}`;
