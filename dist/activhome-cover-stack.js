@@ -380,7 +380,12 @@
 
 
   function normalizeCoverVariant(v) {
-    return (String(v || "store").toLowerCase() === "store_banne") ? "store_banne" : "store";
+    const s = String(v || "store").toLowerCase();
+
+    if (s === "store_banne") return "store_banne";
+    if (s === "screen") return "screen";
+
+    return "store";
   }
 
   function getBanneEtat(stateObj) {
@@ -532,7 +537,7 @@
       } else {
         rowH = clampInt(this._config.row_height, 50, 220, 50);
       }
-const presetCss = stylePresetCss(this._config.style);
+      const presetCss = stylePresetCss(this._config.style);
       const customCss = this._config.card_style ? `\n/* card_style */\n${this._config.card_style}\n` : "";
 
       const totalHeightCss = (mode === "total" && Number.isFinite(forcedTotal))
@@ -721,9 +726,16 @@ const presetCss = stylePresetCss(this._config.style);
 
         let displayName = baseName;
 
-        if (coverVariant === "store_banne") {
+        if (coverVariant === "store_banne" || coverVariant === "screen") {
           // Same icon for open/closed + state appended to name (no dash)
+          if (coverVariant === "store_banne") {
           iconSrc = `/local/community/activhome-icons/icons/storebanne-unique.svg?v=1`;
+          } else {
+            iconSrc =
+              String(stateObj?.state ?? "").toLowerCase() === "open"
+                ? "phu:ikea-blind-closed"
+                : "phu:ikea-blind-open";
+          }
           const etat = getBanneEtat(stateObj);
           if (etat) displayName = `${baseName} ${etat}`;
         } else {
@@ -747,7 +759,11 @@ const presetCss = stylePresetCss(this._config.style);
 
         row.innerHTML = `
           <button class="iconBtn" data-action="more-info" aria-label="More info" tabindex="-1" type="button">
-            <img class="iconImg ${coverVariant === "store_banne" ? "banne" : ""}" alt="" src="${escapeHtml(iconSrc)}">
+            ${
+              coverVariant === "screen"
+                ? `<ha-icon icon="${iconSrc}"></ha-icon>`
+                : `<img class="iconImg ${coverVariant === "store_banne" ? "banne" : ""}" alt="" src="${escapeHtml(iconSrc)}">`
+            }
           </button>
 
           <button class="nameBtn" data-action="name" aria-label="Navigate or more-info" tabindex="-1" type="button">
