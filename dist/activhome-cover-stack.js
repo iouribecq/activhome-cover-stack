@@ -1,4 +1,8 @@
-// Activhome Cover Stack - v0.2.10 (no-build, dependency-free)
+// Activhome Cover Stack - v0.2.11 (no-build, dependency-free)
+// CHANGELOG v0.2.11:
+// - FIX: force the left screen icon button to use `var(--primary-text-color)`.
+// - FIX: prevents `mdi:projector-screen` from inheriting the iOS/iPadOS blue button tint.
+//
 // CHANGELOG v0.2.10:
 // - CHANGE: the `screen` cover variant now uses the single `mdi:projector-screen` icon.
 // - REMOVE: PHU icons are no longer used for the `screen` variant.
@@ -600,6 +604,7 @@
             display:flex; align-items:center; justify-content:center;
             background:none; border:none; padding:0;
             cursor:pointer;
+            color: var(--primary-text-color); /* Prevent iOS/iPadOS default blue tint */
           }
 
           .iconImg{
