@@ -1,4 +1,8 @@
-// Activhome Cover Stack - v0.2.11 (no-build, dependency-free)
+// Activhome Cover Stack - v0.2.12 (no-build, dependency-free)
+// CHANGELOG v0.2.12:
+// - FIX NAVIGATION: navigation delegated to Home Assistant via hass-action.
+// - FIX NAVIGATION: removed direct browser history navigation to preserve subview history and native Back behavior.
+//
 // CHANGELOG v0.2.11:
 // - FIX: force the left screen icon button to use `var(--primary-text-color)`.
 // - FIX: prevents `mdi:projector-screen` from inheriting the iOS/iPadOS blue button tint.
@@ -503,8 +507,15 @@
 
     _navigate(path) {
       if (!path) return;
-      history.pushState(null, "", path);
-      window.dispatchEvent(new Event("location-changed"));
+      fireEvent(this, "hass-action", {
+        config: {
+          tap_action: {
+            action: "navigate",
+            navigation_path: path,
+          },
+        },
+        action: "tap",
+      });
     }
 
     _callCoverService(entityId, service) {
