@@ -1,4 +1,8 @@
-// Activhome Cover Stack - v0.2.13 (no-build, dependency-free)
+// Activhome Cover Stack - v0.2.14 (no-build, dependency-free)
+// CHANGELOG v0.2.14:
+// - CORRECTIF INSTALLATION: hacs.json enregistré sans BOM (caractère invisible en tête
+//   de fichier) ; HACS refusait la mise à jour (« missing the hacs.json file »).
+//   Code de la carte identique à la v0.2.13.
 // CHANGELOG v0.2.13:
 // - CORRECTIF: éditeur visuel vide avec les versions récentes de Home Assistant.
 //   HA peut appeler setConfig() avant d'insérer l'éditeur dans la page : la zone de
